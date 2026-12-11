@@ -78,6 +78,15 @@ struct VersionTests {
     
     
     @Test
+    func compareTextualPrereleaseIdentifiers() {
+        let alpha: Version = "1.0.0-alpha"
+        let beta: Version = "1.0.0-beta"
+        #expect(alpha < beta)
+        #expect(!(beta < alpha))
+    }
+
+
+    @Test
     func coding() throws {
         let versions: [Version] = [
             "1.0.0",
