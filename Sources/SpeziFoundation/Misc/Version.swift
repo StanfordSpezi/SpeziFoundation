@@ -39,6 +39,7 @@ import Foundation
 /// let minimumSupported: Version = "2.0.0"
 /// Version(1, 9, 3) < minimumSupported                          // true
 /// Version("2.0.0-beta.1") < minimumSupported                   // true
+/// Version("2.0.0-alpha") < Version("2.0.0-beta")               // true
 /// Version("2.0.0-beta.1") < Version("2.0.0-beta.2")            // true
 /// Version(2, 0, 0, buildMetadata: ["exp"]) == minimumSupported // true
 /// ```
@@ -182,7 +183,7 @@ extension Version: Equatable, Comparable {
                     lhs < rhs
                 // > 2. Identifiers with letters or hyphens are compared lexically in ASCII sort order.
                 case (.none, .none):
-                    !lhs.lexicographicallyPrecedes(lhs)
+                    lhs.lexicographicallyPrecedes(rhs)
                 // 3. Numeric identifiers always have lower precedence than non-numeric identifiers.
                 case (.some, .none):
                     true // lhs is numeric --> it has precedence
