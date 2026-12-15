@@ -32,7 +32,7 @@ let package = Package(
         .package(url: "https://github.com/apple/swift-algorithms.git", from: "1.2.0"),
         .package(url: "https://github.com/StanfordBDHG/XCTRuntimeAssertions.git", from: "2.2.0"),
         .package(url: "https://github.com/apple/swift-log", from: "1.6.0"),
-        .package(url: "https://github.com/StanfordBDHG/zstd.git", exact: "1.5.8-beta.1"),
+        .package(url: "https://github.com/meta/zstd.git", from: "1.6.0"),
         .package(url: "https://github.com/StanfordBDHG/ThreadLocal.git", from: "0.1.0")
     ] + swiftLintPackage(),
     targets: [
