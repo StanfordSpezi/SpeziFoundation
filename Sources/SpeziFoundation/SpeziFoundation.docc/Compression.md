@@ -16,7 +16,7 @@ Compress and decompress data using the Zstandard and zlib algorithms.
 
 SpeziFoundation bundles two compression algorithms behind a single, protocol-based API:
 
-- ``Zstd`` wraps [Zstandard](https://github.com/facebook/zstd). It typically achieves better compression ratios *and* higher throughput than zlib,
+- ``Zstd`` wraps [Zstandard](https://github.com/meta/zstd). It typically achieves better compression ratios *and* higher throughput than zlib,
   making it the recommended default for data that is only read back by your own app or backend.
 - ``Zlib`` wraps [zlib](https://zlib.net/), i.e., the classic "deflate" algorithm. It is universally available,
   which makes it the right choice when interoperating with third-party systems or file formats that expect zlib streams.

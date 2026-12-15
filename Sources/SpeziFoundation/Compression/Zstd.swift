@@ -12,7 +12,7 @@ public import Foundation
 public import libzstd
 import ThreadLocal
 
-/// A wrapper around the [`Zstd`](https://github.com/facebook/zstd) compression library.
+/// A wrapper around the [`Zstd`](https://github.com/meta/zstd) compression library.
 ///
 /// ## Topics
 ///
