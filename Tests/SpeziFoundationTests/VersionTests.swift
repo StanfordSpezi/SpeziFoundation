@@ -98,4 +98,23 @@ struct VersionTests {
             try JSONDecoder().decode(Version.self, from: invalidEncoding)
         }
     }
+    
+    
+    @Test
+    func hashing() {
+        let version = Version(1, 2, 3)
+        let versionWithBuildMetadata = Version(1, 2, 3, buildMetadata: ["abc"])
+        #expect(version == versionWithBuildMetadata)
+        #expect(version.hashValue == versionWithBuildMetadata.hashValue)
+        #expect(Set([version, versionWithBuildMetadata]).count == 1)
+
+        let zeroPaddedPrerelease: Version = "1.0.0-01"
+        let numericPrerelease: Version = "1.0.0-1"
+        #expect(zeroPaddedPrerelease == numericPrerelease)
+        #expect(zeroPaddedPrerelease.hashValue == numericPrerelease.hashValue)
+        #expect(Set([zeroPaddedPrerelease, numericPrerelease]).count == 1)
+
+        let prereleases: Set<Version> = ["1.2.3", "1.2.3-beta.1", "1.2.3-beta.2"]
+        #expect(prereleases.count == 3)
+    }
 }
