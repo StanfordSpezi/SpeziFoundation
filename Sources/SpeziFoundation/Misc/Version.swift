@@ -42,6 +42,7 @@ import Foundation
 /// Version("2.0.0-beta.1") < Version("2.0.0-beta.2")            // true
 /// Version(2, 0, 0, buildMetadata: ["exp"]) == minimumSupported // true
 /// ```
+/// Equal versions have the same hash.
 ///
 /// `Version` is also `Codable`, using its string representation (e.g., `"2.1.0-beta.1"`) as the encoded form,
 /// which keeps encoded versions human-readable and compatible with other SemVer implementations.
@@ -66,6 +67,7 @@ import Foundation
 /// ### Comparing Versions
 /// - ``<(_:_:)``
 /// - ``==(_:_:)``
+/// - ``hash(into:)``
 ///
 /// ### Encoding and Decoding Versions
 /// - ``init(from:)``
@@ -128,6 +130,24 @@ extension Version {
     /// Whether this is a pre-release version, determined based on the existence of e.g. a `-alpha` or `-x.y.z` suffix.
     @inlinable public var isPrereleaseVersion: Bool {
         !prereleaseIdentifiers.isEmpty
+    }
+}
+
+
+extension Version {
+    /// Hashes the version components that participate in equality.
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(major)
+        hasher.combine(minor)
+        hasher.combine(patch)
+        hasher.combine(prereleaseIdentifiers.count)
+        for identifier in prereleaseIdentifiers {
+            if let numericIdentifier = UInt(identifier) {
+                hasher.combine(numericIdentifier)
+            } else {
+                hasher.combine(identifier)
+            }
+        }
     }
 }
 
